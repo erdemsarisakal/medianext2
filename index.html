@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>MediaNext TV</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Syne+Mono&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:    #F5F3EE;
+  --ink:   #0F0F0F;
+  --red:   #D93025;
+  --soft:  #E8E5DE;
+  --mid:   #9A9590;
+  --pad:   clamp(28px, 6vw, 120px);
+  --max:   1140px;
+}
+
+html { background: #E0DDD6; }
+
+body {
+  font-family: 'Syne', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+/* ── HERO ─────────────────────────── */
+.hero {
+  min-height: 100svh;
+  padding: 0 var(--pad);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ink);
+}
+
+.hero-nav {
+  padding-top: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-family: 'Syne Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.live {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 10px; letter-spacing: 0.12em;
+  color: var(--red); font-weight: 700;
+  text-transform: uppercase;
+}
+.live-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.25; }
+}
+
+.hero-body {
+  padding-bottom: 52px;
+}
+
+.hero-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 20px;
+}
+
+.hero-h1 {
+  font-size: clamp(68px, 12vw, 140px);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+}
+
+.hero-h1 .accent { color: var(--red); }
+
+.hero-desc {
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.65;
+  color: var(--mid);
+  font-weight: 400;
+  max-width: 480px;
+  margin-bottom: 40px;
+}
+
+.hero-chips {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+
+.chip {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 7px 14px;
+  border: 1px solid rgba(15,15,15,0.2);
+  border-radius: 100px;
+  color: var(--ink);
+  background: transparent;
+}
+
+/* ── SECTION ──────────────────────── */
+.sec {
+  padding: clamp(48px, 7vw, 96px) var(--pad);
+  border-bottom: 1px solid var(--ink);
+}
+
+.sec-num {
+  font-family: 'Syne Mono', monospace;
+  font-size: 11px;
+  color: var(--mid);
+  margin-bottom: 28px;
+  display: block;
+}
+
+.sec-title {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+}
+
+/* ── STUDIO STATS ─────────────────── */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  margin-bottom: 32px;
+}
+
+.stat {
+  background: var(--bg);
+  padding: 24px 20px;
+}
+
+.stat-n {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.stat-n sup {
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--red);
+}
+
+.stat-l {
+  font-size: 11px;
+  color: var(--mid);
+  margin-top: 6px;
+  letter-spacing: 0.05em;
+}
+
+.body-text {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--mid);
+  font-weight: 400;
+}
+
+.body-text strong { color: var(--ink); font-weight: 700; }
+
+/* ── SERVICES LIST ────────────────── */
+.svc-list { display: flex; flex-direction: column; }
+
+.svc {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--soft);
+}
+
+.svc:last-child { border-bottom: none; }
+
+.svc-idx {
+  font-family: 'Syne Mono', monospace;
+  font-size: 10px;
+  color: var(--mid);
+  width: 20px;
+  flex-shrink: 0;
+}
+
+.svc-info { flex: 1; }
+
+.svc-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.svc-sub {
+  font-size: 12px;
+  color: var(--mid);
+  line-height: 1.5;
+}
+
+.svc-arrow {
+  font-size: 14px;
+  color: var(--red);
+  flex-shrink: 0;
+}
+
+/* ── SETS ─────────────────────────── */
+.set-list { display: flex; flex-direction: column; gap: 12px; }
+
+.set {
+  background: var(--soft);
+  padding: 24px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.set-left {}
+
+.set-name {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+
+.set-desc {
+  font-size: 12px;
+  color: var(--mid);
+  line-height: 1.55;
+  max-width: 220px;
+}
+
+.set-tag {
+  font-family: 'Syne Mono', monospace;
+  font-size: 10px;
+  color: var(--red);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border: 1px solid var(--red);
+  flex-shrink: 0;
+  align-self: center;
+}
+
+/* ── WHY ──────────────────────────── */
+.why-list { display: flex; flex-direction: column; }
+
+.why {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--soft);
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.why:last-child { border-bottom: none; }
+
+.why-bar {
+  width: 3px;
+  height: 100%;
+  background: var(--red);
+  border-radius: 2px;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+.why-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.why-desc {
+  font-size: 12px;
+  color: var(--mid);
+  line-height: 1.6;
+}
+
+/* ── CONTACT ──────────────────────── */
+.contact-sec {
+  padding: 56px 28px 0;
+  border-bottom: 1px solid var(--ink);
+}
+
+.contact-block {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  margin-bottom: 0;
+}
+
+.contact-row {
+  background: var(--bg);
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.contact-label {
+  font-size: 11px;
+  color: var(--mid);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contact-val {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: right;
+}
+
+/* ── CTA ──────────────────────────── */
+.cta-sec {
+  padding: 56px 28px 64px;
+}
+
+.cta-line {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 16px;
+}
+
+.cta-big {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  margin-bottom: 36px;
+}
+
+.cta-big span { color: var(--red); }
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 18px 24px;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btn:active { opacity: 0.75; }
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--bg);
+  margin-bottom: 10px;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid rgba(15,15,15,0.25);
+}
+
+/* ── FOOTER ───────────────────────── */
+footer {
+  background: var(--ink);
+  padding: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-brand {
+  font-family: 'Syne Mono', monospace;
+  font-size: 12px;
+  color: var(--bg);
+  letter-spacing: 0.05em;
+}
+
+.footer-year {
+  font-size: 11px;
+  color: #555;
+}
+
+/* ── REVEAL ───────────────────────── */
+.r {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.r.in { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ───────────────────── */
+@media (min-width: 700px) {
+  body { max-width: 1140px; }
+
+  .hero        { padding: 0 clamp(40px, 7vw, 120px); }
+  .sec         { padding: clamp(56px, 7vw, 100px) clamp(40px, 7vw, 120px); }
+  .contact-sec { padding: clamp(56px, 7vw, 100px) clamp(40px, 7vw, 120px) 0; }
+  .cta-sec     { padding: clamp(56px, 7vw, 100px) clamp(40px, 7vw, 120px) clamp(72px, 8vw, 120px); }
+  footer       { padding: 32px clamp(40px, 7vw, 120px); }
+
+  .hero-h1  { font-size: clamp(80px, 13vw, 150px); }
+  .hero-desc { max-width: 520px; font-size: 17px; }
+  .sec-title { font-size: clamp(38px, 5.5vw, 64px); }
+
+  /* Stats: 4 col */
+  .stats { grid-template-columns: repeat(4, 1fr); }
+
+  /* Services: 2 col grid */
+  .svc-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+  }
+  .svc:nth-child(7),
+  .svc:nth-child(8) { border-bottom: none; }
+
+  /* Sets: 2x2 */
+  .set-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Why: 2 col */
+  .why-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+  }
+  .why:nth-child(3),
+  .why:nth-child(4) { border-bottom: none; }
+
+  /* Contact + CTA side by side */
+  .bottom-duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--ink);
+  }
+  .bottom-duo .contact-sec {
+    border-bottom: none;
+    border-right: 1px solid var(--ink);
+    padding-bottom: clamp(56px, 7vw, 100px);
+  }
+  .bottom-duo .cta-sec {
+    border-bottom: none;
+    padding: clamp(56px, 7vw, 100px) clamp(40px, 7vw, 80px) clamp(56px, 7vw, 100px);
+  }
+  .btn { width: auto; display: inline-block; }
+  .btn-primary  { margin-right: 10px; margin-bottom: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <nav class="hero-nav">
+    <span class="brand">MEDIANEXT TV</span>
+    <div class="live"><div class="live-dot"></div>LIVE</div>
+  </nav>
+
+  <div class="hero-body">
+    <div class="hero-label r">Ataşehir · İstanbul</div>
+    <h1 class="hero-h1 r">
+      PRO<br>
+      STÜ<span class="accent">DYO</span>
+    </h1>
+    <p class="hero-desc r">
+      İçerik üreticileri, markalar ve işletmeler için
+      Anadolu Yakası'nın en donanımlı prodüksiyon stüdyosu.
+    </p>
+    <div class="hero-chips r">
+      <span class="chip">Canlı Yayın</span>
+      <span class="chip">Podcast</span>
+      <span class="chip">Sosyal Medya</span>
+      <span class="chip">Müzik</span>
+      <span class="chip">Kurumsal</span>
+    </div>
+  </div>
+</header>
+
+<!-- 01 STÜDYO -->
+<section class="sec">
+  <span class="sec-num r">01 — Stüdyo</span>
+  <h2 class="sec-title r">300m²<br>Pro Alan</h2>
+
+  <div class="stats r">
+    <div class="stat">
+      <div class="stat-n">300<sup>m²</sup></div>
+      <div class="stat-l">Çekim alanı</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">3.5<sup>m</sup></div>
+      <div class="stat-l">Tavan yüksekliği</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">4<sup>+</sup></div>
+      <div class="stat-l">Farklı set</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">5K<sup>k</sup></div>
+      <div class="stat-l">Pro ışık sistemi</div>
+    </div>
+  </div>
+
+  <p class="body-text r">
+    <strong>Hareketli akustik paneller,</strong> sonsuz beyaz fon ve esnek set düzeni.
+    Her formata uyarlanabilen, tam donanımlı bir üretim ortamı.
+  </p>
+</section>
+
+<!-- 02 HİZMETLER -->
+<section class="sec">
+  <span class="sec-num r">02 — Hizmetler</span>
+  <h2 class="sec-title r">Neler<br>Yapıyoruz</h2>
+
+  <div class="svc-list">
+    <div class="svc r">
+      <span class="svc-idx">01</span>
+      <div class="svc-info">
+        <div class="svc-name">Canlı Yayın</div>
+        <div class="svc-sub">YouTube · Instagram · Twitch — multi-kamera, rejisör, stream setup</div>
+      </div>
+      <span class="svc-arrow">→</span>
+    </div>
+    <div class="svc r">
+      <span class="svc-idx">02</span>
+      <div class="svc-info">
+        <div class="svc-name">Podcast & Röportaj</div>
+        <div class="svc-sub">Akustik set, profesyonel ses, video çekim</div>
+      </div>
+      <span class="svc-arrow">→</span>
+    </div>
+    <div class="svc r">
+      <span class="svc-idx">03</span>
+      <div class="svc-info">
+        <div class="svc-name">Müzik & Canlı Performans</div>
+        <div class="svc-sub">Klip, akustik performans, sahne çekimleri</div>
+      </div>
+      <span class="svc-arrow">→</span>
+    </div>
+    <div class="svc r">
+      <span class="svc-idx">04</span>
+      <div class="svc-info">
+        <div class="svc-name">Sosyal Medya İçeriği</div>
+        <div class="svc-sub">Reels · Shorts · YouTube — planlamadan teslime</div>
+      </div>
+      <span class="svc-arrow">→</span>
+    </div>
+    <div class="svc r">
+      <span class="svc-idx">05</span>
+      <div class="svc-info">
+        <div class="svc-name">Ürün & Obje Çekimi</div>
+        <div class="svc-sub">Sonsuz beyaz fon, e-ticaret ve katalog videoları</div>
+      </div>
+      <span class="svc-arrow">→</span>
+    </div>
+    <div class="svc r">
+      <span class="svc-idx">06</span>
+      <div class="svc-info">
+        <div class="svc-name">Haber & Sohbet Show</div>
+        <div class="svc-sub">Gündem, anons, tartışma programı formatları</div>
+      </div>
+      <span class="svc-arrow">→</span>
+    </div>
+    <div class="svc r">
+      <span class="svc-idx">07</span>
+      <div class="svc-info">
+        <div class="svc-name">Belgesel & Biyografi</div>
+        <div class="svc-sub">Sinematik anlatım, post prodüksiyon dahil</div>
+      </div>
+      <span class="svc-arrow">→</span>
+    </div>
+    <div class="svc r">
+      <span class="svc-idx">08</span>
+      <div class="svc-info">
+        <div class="svc-name">Kurumsal Video</div>
+        <div class="svc-sub">Tanıtım filmi, reklam, etkinlik çekimi</div>
+      </div>
+      <span class="svc-arrow">→</span>
+    </div>
+  </div>
+</section>
+
+<!-- 03 SETLER -->
+<section class="sec">
+  <span class="sec-num r">03 — Set Seçenekleri</span>
+  <h2 class="sec-title r">4 Farklı<br>Atmosfer</h2>
+
+  <div class="set-list">
+    <div class="set r">
+      <div class="set-left">
+        <div class="set-name">Sonsuz Beyaz Fon</div>
+        <div class="set-desc">Ürün, moda ve YouTube içerikleri için kusursuz beyaz zemin. 5000K aydınlatma dahil.</div>
+      </div>
+      <div class="set-tag">Beyaz</div>
+    </div>
+    <div class="set r">
+      <div class="set-left">
+        <div class="set-name">Siyah Perde Set</div>
+        <div class="set-desc">Sinematik atmosfer. Sohbet show, müzik performansı ve sahne çekimleri.</div>
+      </div>
+      <div class="set-tag">Siyah</div>
+    </div>
+    <div class="set r">
+      <div class="set-left">
+        <div class="set-name">Akustik Stüdyo</div>
+        <div class="set-desc">Hareketli akustik paneller. Podcast, röportaj ve ses kayıt projeleri.</div>
+      </div>
+      <div class="set-tag">Ses</div>
+    </div>
+    <div class="set r">
+      <div class="set-left">
+        <div class="set-name">Özel Köşeler</div>
+        <div class="set-desc">İçeriğinize özgün dekoratif alanlar ve custom setup imkânı.</div>
+      </div>
+      <div class="set-tag">Özel</div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 NEDEN -->
+<section class="sec">
+  <span class="sec-num r">04 — Neden MediaNext?</span>
+  <h2 class="sec-title r">Farkımız<br>Ne?</h2>
+
+  <div class="why-list">
+    <div class="why r">
+      <div class="why-bar"></div>
+      <div>
+        <div class="why-title">Anadolu Yakası'nda Tek Adres</div>
+        <div class="why-desc">Ataşehir merkezli. Kadıköy, Maltepe, Üsküdar'dan 15 dk mesafe.</div>
+      </div>
+    </div>
+    <div class="why r">
+      <div class="why-bar"></div>
+      <div>
+        <div class="why-title">Her Format, Tek Stüdyo</div>
+        <div class="why-desc">4 farklı set, esnek düzen. Aynı gün farklı içerikleri üretebilirsiniz.</div>
+      </div>
+    </div>
+    <div class="why r">
+      <div class="why-bar"></div>
+      <div>
+        <div class="why-title">Çekimden Teslime Tam Hizmet</div>
+        <div class="why-desc">Montaj, ses mix, grafik, sosyal medya yönetimi — hepsi tek çatı altında.</div>
+      </div>
+    </div>
+    <div class="why r">
+      <div class="why-bar"></div>
+      <div>
+        <div class="why-title">Bireysel'den Kurumsal'a</div>
+        <div class="why-desc">İçerik üreticisinden büyük markaya kadar her ölçekte prodüksiyon desteği.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bottom-duo">
+<!-- İLETİŞİM -->
+<section class="contact-sec">
+  <span class="sec-num r">05 — İletişim</span>
+  <h2 class="sec-title r">Bize<br>Ulaşın</h2>
+
+  <div class="contact-block r">
+    <div class="contact-row">
+      <span class="contact-label">Telefon</span>
+      <span class="contact-val">0536 972 50 28</span>
+    </div>
+    <div class="contact-row">
+      <span class="contact-label">Web</span>
+      <span class="contact-val">medianext-tv.com</span>
+    </div>
+    <div class="contact-row">
+      <span class="contact-label">Instagram</span>
+      <span class="contact-val">@medianexttv</span>
+    </div>
+    <div class="contact-row">
+      <span class="contact-label">Adres</span>
+      <span class="contact-val" style="font-size:11px">Barbaros Mh. Sütçü Yolu<br>No:49, Ataşehir</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="cta-line r">Rezervasyon</div>
+  <div class="cta-big r">Çekime<br><span>Hazır</span><br>mısın?</div>
+  <a class="btn btn-primary r" href="https://wa.me/905369725028">WhatsApp ile Yaz</a>
+  <a class="btn btn-secondary r" href="tel:05369725028">Ara: 0536 972 50 28</a>
+</section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">MEDIANEXT TV</span>
+  <span class="footer-year">Ataşehir · 2025</span>
+</footer>
+
+<script>
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+
+document.querySelectorAll('.r').forEach((el, i) => {
+  el.style.transitionDelay = (i % 4) * 0.07 + 's';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
